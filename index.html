@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Chá do Bernardo</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    position:relative;
+}
+
+/* fundo borrado */
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    width:100%;
+    height:100%;
+
+    background:url("convite.png") center center no-repeat;
+
+    background-size:cover;
+
+    filter:blur(20px);
+
+    transform:scale(1.1);
+
+    z-index:-1;
+
+}
+
+/* imagem principal responsiva */
+.convite{
+
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%, -50%);
+
+    max-width:95vw;
+    max-height:95vh;
+
+    width:auto;
+    height:auto;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 40px rgba(0,0,0,0.25);
+
+}
+
+/* botões */
+.botao{
+
+    position:absolute;
+
+    left:50%;
+    transform:translateX(-50%);
+
+    width:min(300px, 60vw);
+
+    padding:14px;
+
+    border-radius:30px;
+
+    text-align:center;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    font-size:clamp(14px, 2vw, 18px);
+
+    color:white;
+
+    background:linear-gradient(#a9bde6,#8eaadb);
+
+}
+
+/* posições */
+.confirmar{ top:62%; }
+.chegar{ top:74%; }
+.fralda{ top:86%; }
+
+</style>
+
+</head>
+<body>
+
+<img src="convite.png" class="convite">
+
+
+<a class="botao confirmar"
+href="https://wa.me/5541995786186?text=Olá,%20confirmo%20minha%20presença!"
+target="_blank">
+
+Confirmar Presença
+
+</a>
+
+
+<a class="botao chegar"
+href="https://www.google.com/maps/search/?api=1&query=Clemente+Mendes+Ferreira+1023"
+target="_blank">
+
+Como chegar
+
+</a>
+
+
+<div class="botao fralda">
+Fralda P, M ou G + Mimo
+</div>
+
+
+</body>
+</html>
