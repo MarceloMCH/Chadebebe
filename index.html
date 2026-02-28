@@ -3,59 +3,52 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Chá do Bernardo</title>
 
 <style>
 
-body{
+*{
     margin:0;
-    height:100vh;
-    overflow:hidden;
-    position:relative;
+    padding:0;
+    box-sizing:border-box;
 }
 
-/* fundo borrado */
-body::before{
+body{
 
-    content:"";
+    display:flex;
+    justify-content:center;
+    align-items:center;
 
-    position:fixed;
+    min-height:100vh;
+
+    background:#e9edf5;
+
+    font-family:Arial, sans-serif;
+
+}
+
+/* container do convite */
+.convite-container{
+
+    position:relative;
+
+    width:min(420px, 95vw);
+
+    aspect-ratio: 420 / 700;
+
+}
+
+/* imagem responsiva */
+.convite-container img{
 
     width:100%;
     height:100%;
 
-    background:url("convite.png") center center no-repeat;
-
-    background-size:cover;
-
-    filter:blur(20px);
-
-    transform:scale(1.1);
-
-    z-index:-1;
-
-}
-
-/* imagem principal responsiva */
-.convite{
-
-    position:absolute;
-
-    top:50%;
-    left:50%;
-
-    transform:translate(-50%, -50%);
-
-    max-width:95vw;
-    max-height:95vh;
-
-    width:auto;
-    height:auto;
+    object-fit:contain;
 
     border-radius:20px;
 
-    box-shadow:0 10px 40px rgba(0,0,0,0.25);
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
 
 }
 
@@ -67,61 +60,74 @@ body::before{
     left:50%;
     transform:translateX(-50%);
 
-    width:min(300px, 60vw);
+    width:70%;
 
-    padding:14px;
+    padding:12px;
 
     border-radius:30px;
+
+    border:none;
 
     text-align:center;
 
     text-decoration:none;
 
-    font-weight:600;
+    font-weight:bold;
 
-    font-size:clamp(14px, 2vw, 18px);
+    font-size:clamp(14px, 2vw, 16px);
 
     color:white;
 
-    background:linear-gradient(#a9bde6,#8eaadb);
+    background:linear-gradient(#9bb7e8, #6f94d6);
 
 }
 
-/* posições */
-.confirmar{ top:62%; }
-.chegar{ top:74%; }
-.fralda{ top:86%; }
+/* posições EXATAS baseadas na imagem */
+.confirmar{
+    top:58%;
+}
+
+.chegar{
+    top:70%;
+}
+
+.fralda{
+    top:82%;
+}
+
+.botao:hover{
+
+    filter:brightness(1.1);
+    cursor:pointer;
+
+}
 
 </style>
 
 </head>
 <body>
 
-<img src="convite.png" class="convite">
+<div class="convite-container">
 
+    <img src="convite.png">
 
-<a class="botao confirmar"
-href="https://wa.me/5541995786186?text=Olá,%20confirmo%20minha%20presença!"
-target="_blank">
+    <a class="botao confirmar"
+       href="https://wa.me/5541995786186?text=Olá,%20confirmo%20minha%20presença!"
+       target="_blank">
+       Confirmar Presença
+    </a>
 
-Confirmar Presença
+    <a class="botao chegar"
+       href="https://www.google.com/maps/search/?api=1&query=Clemente+Mendes+Ferreira+1023"
+       target="_blank">
+       Como chegar
+    </a>
 
-</a>
+    <div class="botao fralda">
+       Fralda P, M ou G + Mimo
+    </div>
 
-
-<a class="botao chegar"
-href="https://www.google.com/maps/search/?api=1&query=Clemente+Mendes+Ferreira+1023"
-target="_blank">
-
-Como chegar
-
-</a>
-
-
-<div class="botao fralda">
-Fralda P, M ou G + Mimo
 </div>
-
 
 </body>
 </html>
